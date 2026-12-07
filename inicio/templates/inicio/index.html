@@ -1,0 +1,37 @@
+{% extends 'inicio/base.html' %}
+
+{% block title %}Inicio - {{ tema.titulo_sitio }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>{{ tema.titulo_pagina_principal }}</h1>
+    <p>
+        Encuentra todo lo que necesitas para tu hogar y negocio con la mejor calidad, 
+        precios accesibles en Quetzales y atención personalizada. Explora nuestro catálogo en línea 
+        o déjanos tus sugerencias en la sección de comentarios.
+    </p>
+    <div style="margin-top: 1.5rem;">
+        <a href="{% url 'productos' %}" class="btn-verde">Explorar Catálogo de Productos</a>
+    </div>
+</section>
+
+<section class="tarjetas-info">
+    <div class="tarjeta">
+        <h3>Catálogo Actualizado</h3>
+        <p>Consulta disponibilidad, marcas, presentaciones y precios vigentes de todos nuestros artículos.</p>
+        <a href="{% url 'productos' %}" class="btn-verde">Ver Productos</a>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Nuestra Institución</h3>
+        <p>Conoce nuestra historia, misión, horarios de atención y ubicación para visitarnos.</p>
+        <a href="{% url 'acerca_de' %}" class="btn-verde">Conocer Más</a>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Buzón de Comentarios</h3>
+        <p>Tu opinión nos ayuda a mejorar. Envía tus comentarios o consultas de forma pública o anónima.</p>
+        <a href="{% url 'comentarios' %}" class="btn-verde">Dejar Comentario</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Facturas - Supertienda</title>
+    <style>
+        @page { size: letter portrait; margin: 1.8cm; }
+        body { font-family: Helvetica, Arial, sans-serif; color: #1f2933; font-size: 11pt; }
+        .factura { page-break-after: always; }
+        .factura:last-child { page-break-after: auto; }
+        .encabezado { background-color: #1b4332; color: #ffffff; padding: 15px 20px; margin-bottom: 20px; }
+        .encabezado h1 { margin: 0; font-size: 18pt; }
+        .datos-box { border: 1px solid #cbd5e1; padding: 12px; margin-bottom: 20px; background-color: #f8fafc; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+        th { background-color: #d8f3dc; color: #1b4332; text-align: left; }
+        .derecha { text-align: right; }
+        .total-final { background-color: #1b4332; color: #ffffff; font-weight: bold; font-size: 12pt; }
+    </style>
+</head>
+<body>
+    {% for venta in ventas %}
+    <div class="factura">
+        <div class="encabezado">
+            <h1>SUPERTIENDA - FACTURA #{{ venta.id }}</h1>
+            <p>Fecha y hora de emisión: {{ venta.fecha_hora|date:"d/m/Y H:i" }}</p>
+        </div>
+
+        <div class="datos-box">
+            <strong>Cliente:</strong> {{ venta.cliente.nombres }} {{ venta.cliente.apellidos }} (DPI: {{ venta.cliente.dpi }})<br>
+            <strong>Dirección:</strong> {{ venta.cliente.direccion }} | <strong>Tel:</strong> {{ venta.cliente.telefonos }}<br>
+            <strong>Atendido por (Vendedor):</strong> {{ venta.vendedor.nombres }} {{ venta.vendedor.apellidos }}
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th class="derecha">Cant.</th>
+                    <th class="derecha">Precio Unit.</th>
+                    <th class="derecha">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in venta.detalles.all %}
+                <tr>
+                    <td>{{ item.producto.codigo }}</td>
+                    <td>{{ item.producto.nombre }} ({{ item.producto.presentacion }})</td>
+                    <td class="derecha">{{ item.cantidad }}</td>
+                    <td class="derecha">Q {{ item.precio_actual|floatformat:2 }}</td>
+                    <td class="derecha">Q {{ item.subtotal|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="total-final">
+                    <td colspan="4" class="derecha">TOTAL A PAGAR:</td>
+                    <td class="derecha">Q {{ venta.total|floatformat:2 }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>

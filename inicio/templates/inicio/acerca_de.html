@@ -1,0 +1,34 @@
+{% extends 'inicio/base.html' %}
+
+{% block title %}Acerca de - {{ tema.titulo_sitio }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Acerca de {{ tema.titulo_sitio }}</h1>
+    <p>
+        Somos una tienda comprometida con brindar productos de primera necesidad, abarrotes y artículos variados 
+        con estándares altos de frescura, orden y transparencia en cada compra.
+    </p>
+</section>
+
+<section class="tarjetas-info">
+    <div class="tarjeta">
+        <h3>Nuestra Misión</h3>
+        <p>Abastecer a las familias y comercios de nuestra comunidad con productos confiables, atención ágil y precios justos todos los días.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Nuestra Visión</h3>
+        <p>Ser el referente local en servicio al cliente y modernización comercial, combinando atención cercana con herramientas digitales eficientes.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Horarios y Contacto</h3>
+        <p>
+            <strong>Lunes a Sábado:</strong> 7:00 AM – 8:00 PM<br>
+            <strong>Domingos:</strong> 8:00 AM – 2:00 PM<br>
+            <strong>Atención en tienda:</strong> Consulta disponibilidad en tiempo real en nuestro catálogo web.
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'inicio/base.html' %}
+
+{% block title %}Comentarios - {{ tema.titulo_sitio }}{% endblock %}
+
+{% block content %}
+<div class="cabecera-seccion">
+    <div>
+        <h1>Comentarios y Sugerencias</h1>
+        <p>Comparte tu experiencia con nosotros. El campo de nombre es opcional.</p>
+    </div>
+</div>
+
+<div class="layout-comentarios">
+    <!-- Formulario para publicar comentario -->
+    <div class="tarjeta-formulario" style="margin: 0; max-width: 100%;">
+        <h2>Escribir un Comentario</h2>
+        <p class="subtitulo-form">Tu mensaje se publicará de inmediato en el mural.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="grupo-campo">
+                <label for="nombre">Tu Nombre (Opcional):</label>
+                <input type="text" id="nombre" name="nombre" class="input-verde" 
+                       placeholder="Déjalo vacío para publicar como Anónimo" maxlength="100">
+            </div>
+
+            <div class="grupo-campo">
+                <label for="contenido">Comentario:</label>
+                <textarea id="contenido" name="contenido" rows="4" class="input-verde" 
+                          placeholder="Escribe aquí tu opinión, consulta o sugerencia..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-verde" style="width: 100%; border: none; cursor: pointer;">Publicar Comentario</button>
+        </form>
+    </div>
+
+    <!-- Lista de comentarios publicados -->
+    <div class="lista-comentarios">
+        {% for com in comentarios %}
+        <div class="tarjeta-comentario">
+            <div class="cabecera-comentario">
+                <strong>{{ com.nombre|default:"Anónimo" }}</strong>
+                <span>{{ com.fecha|date:"d/m/Y H:i" }}</span>
+            </div>
+            <p>{{ com.contenido }}</p>
+        </div>
+        {% empty %}
+        <div class="tarjeta">
+            <h3>Aún no hay comentarios</h3>
+            <p>Sé el primero en dejar tu opinión sobre {{ tema.titulo_sitio }}.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

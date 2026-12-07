@@ -1,0 +1,49 @@
+{% extends 'inicio/base.html' %}
+
+{% block title %}Productos - {{ tema.titulo_sitio }}{% endblock %}
+
+{% block content %}
+<div class="cabecera-seccion">
+    <div>
+        <h1>Catálogo de Productos</h1>
+        <p>Explora nuestros artículos disponibles y busca por nombre, marca, código o presentación.</p>
+    </div>
+</div>
+
+<!-- Barra de Búsqueda -->
+<form method="GET" action="{% url 'productos' %}" class="barra-busqueda">
+    <input type="text" name="q" class="input-verde" 
+           placeholder="Buscar producto por nombre, marca, código o presentación..." 
+           value="{{ busqueda }}">
+    <button type="submit" class="btn-verde">Buscar</button>
+    {% if busqueda %}
+        <a href="{% url 'productos' %}" class="btn-secundario">Limpiar</a>
+    {% endif %}
+</form>
+
+<!-- Cuadrícula de Tarjetas de Productos -->
+<section class="grid-productos">
+    {% for prod in productos %}
+    <div class="tarjeta-producto">
+        <div class="contenedor-img-producto">
+            {% if prod.imagen %}
+                <img src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}">
+            {% else %}
+                <div class="sin-imagen">Sin fotografía</div>
+            {% endif %}
+        </div>
+        <div class="info-producto">
+            <span class="badge-codigo">{{ prod.codigo }} &bull; {{ prod.marca }}</span>
+            <h3>{{ prod.nombre }}</h3>
+            <p class="presentacion-prod">Presentación: {{ prod.presentacion }}</p>
+            <div class="precio-prod">Q {{ prod.precio_venta|floatformat:2 }}</div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="tarjeta" style="grid-column: 1 / -1; text-align: center;">
+        <h3>No se encontraron productos</h3>
+        <p>No hay artículos disponibles que coincidan con tu búsqueda.</p>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}
