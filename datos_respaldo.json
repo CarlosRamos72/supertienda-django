@@ -1,0 +1,253 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-12-06T22:38:41.124Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "1",
+    "object_repr": "Supervisores",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-12-06T22:39:51.133Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "2",
+    "object_repr": "Vendedores",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-12-06T22:48:38.649Z",
+    "user": 1,
+    "content_type": 2,
+    "object_id": "2",
+    "object_repr": "Vendedores",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Permissions\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-12-06T23:01:46.512Z",
+    "user": 1,
+    "content_type": 11,
+    "object_id": "1",
+    "object_repr": "1 - Aceite (Suli)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-12-06T23:03:18.130Z",
+    "user": 1,
+    "content_type": 9,
+    "object_id": "1",
+    "object_repr": "1234567890123 - Juan Arnoldo Cisco Pérez",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-12-06T23:04:18.623Z",
+    "user": 1,
+    "content_type": 10,
+    "object_id": "1",
+    "object_repr": "José Ramón Rodríguez Vazquez (1234567890987)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-12-06T23:08:36.376Z",
+    "user": 1,
+    "content_type": 13,
+    "object_id": "1",
+    "object_repr": "Venta #1 - 1234567890123 - Juan Arnoldo Cisco Pérez (06/12/2026 23:08)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"Detalle de venta\", \"object\": \"Aceite x 100\"}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-12-06T23:08:56.363Z",
+    "user": 1,
+    "content_type": 13,
+    "object_id": "1",
+    "object_repr": "Venta #1 - 1234567890123 - Juan Arnoldo Cisco Pérez (06/12/2026 23:08)",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Supervisores",
+    "permissions": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      41,
+      42,
+      43,
+      44,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      49,
+      50,
+      51,
+      52,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 2,
+  "fields": {
+    "name": "Vendedores",
+    "permissions": [
+      44,
+      33,
+      36,
+      49,
+      52,
+      45,
+      48
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$DxmHf18guI3WlyFAsQNeoB$fEFzUolKMakSP1wfVnVrtSe3w5srz+aGkGLLdgl+I/0=",
+    "last_login": "2026-12-06T22:34:48.817Z",
+    "is_superuser": true,
+    "username": "CarlosRamos",
+    "first_name": "",
+    "last_name": "",
+    "email": "carlosramos@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-06T22:26:23.464Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "hzofcyefxvh9vom0q35ltckvt0fho6bc",
+  "fields": {
+    "session_data": ".eJxVjMsOwiAQAP-FsyE8lhU9eu83EGAXqRqalPZk_HdD0oNeZybzFiHuWw175zXMJK5Ci9MvSzE_uQ1Bj9jui8xL29Y5yZHIw3Y5LcSv29H-DWrsdWxNcpFMLoyg-cwuelcKWqMAyRdPbAHLhchbtkqx0eAcZKtQWwfI4vMF7Gg3dA:1xaKoi:fnp0isdOY9WKvA3hOn0Pk0yiz7XIPvOMWE9h24skyro",
+    "expire_date": "2026-12-20T22:34:48.823Z"
+  }
+},
+{
+  "model": "inicio.comentario",
+  "pk": 1,
+  "fields": {
+    "fecha": "2026-12-06T22:56:41.819Z",
+    "nombre": "Carlos",
+    "contenido": "Es el mejor sitio que he visto en mi vida."
+  }
+},
+{
+  "model": "personas.cliente",
+  "pk": 1,
+  "fields": {
+    "dpi": "1234567890123",
+    "nombres": "Juan Arnoldo",
+    "apellidos": "Cisco Pérez",
+    "telefonos": "12344321",
+    "email": "Juan@gmail.com",
+    "direccion": "Barrio Cisco",
+    "activo": true
+  }
+},
+{
+  "model": "personas.vendedor",
+  "pk": 1,
+  "fields": {
+    "dpi": "1234567890987",
+    "nombres": "José Ramón",
+    "apellidos": "Rodríguez Vazquez",
+    "telefonos": "32147659",
+    "email": "Rodrigo@gmail.com",
+    "direccion": "Barrio Intecap",
+    "activo": true
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 1,
+  "fields": {
+    "codigo": "1",
+    "nombre": "Aceite",
+    "marca": "Suli",
+    "presentacion": "800ml.",
+    "costo_compra": "10.00",
+    "precio_venta": "12.00",
+    "activo": true,
+    "imagen": "productos/Aceite_suli.webp"
+  }
+},
+{
+  "model": "procedimientos.venta",
+  "pk": 1,
+  "fields": {
+    "fecha_hora": "2026-12-06T23:08:36.369Z",
+    "vendedor": 1,
+    "cliente": 1
+  }
+},
+{
+  "model": "procedimientos.detalleventa",
+  "pk": 1,
+  "fields": {
+    "venta": 1,
+    "producto": 1,
+    "cantidad": 100,
+    "precio_actual": "12.00"
+  }
+}
+]
